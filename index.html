@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaptionForge - Free Caption Generator</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f0f14;color:#fff;margin:0;padding:24px;text-align:center}
+h1{font-size:36px;margin-bottom:6px}
+p{color:#aaa}
+select,button{padding:14px 18px;border-radius:12px;border:none;font-size:16px;margin:8px}
+select{background:#1c1c26;color:#fff}
+button{background:#7c3aed;color:#fff;font-weight:bold;cursor:pointer}
+.card{background:#1c1c26;padding:20px;border-radius:16px;margin:16px auto;max-width:560px;text-align:left}
+.copy{background:#fff;color:#000;padding:8px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<h1>CaptionForge</h1>
+<p>Free open-source caption & hashtag generator for creators</p>
+
+<select id="mood">
+<option value="cool">Cool / Attitude</option>
+<option value="sad">Sad / Low</option>
+<option value="happy">Happy / Vibe</option>
+<option value="travel">Travel</option>
+<option value="gym">Gym / Grind</option>
+</select>
+
+<select id="lang">
+<option value="en">English</option>
+<option value="ml">Manglish</option>
+</select>
+
+<br>
+<button onclick="generate()">Generate Captions</button>
+<div id="result"></div>
+
+<script>
+const data={
+cool:{en:["Silent moves, loud results.","Built different.","No caption needed.","Class over crowd.","Stay lowkey, stay winning."],ml:["Parayathe thanne ellam ariyam.","Scene illa, swag mathram.","Njan ente vazhi.","Cool aayal mathi.","Look alla, attitude aanu."],tags:"#attitude #cool #aesthetic #explore #reels"},
+sad:{en:["Smiling, but tired inside.","Some days just hit different.","Lost, but still moving.","Healing in silence.","Not okay, but okay."],ml:["Chirikkunnu, pakshe ullil vedhana.","Ellam sheri aavum ennu vishwasikkunnu.","Aarum ariyathe oru yathra.","Manassu maduthu.","Silent aayi heal cheyyunnu."],tags:"#sad #alone #healing #feelings #malayalam"},
+happy:{en:["Good vibes only.","Living my best days.","Smile more, worry less.","Happiness looks good on me.","Grateful for this moment."],ml:["Santhosham mathram.","Innu nalla divasam.","Chiri aanu main.","Vibe set aanu.","Life nalla rasam."],tags:"#happy #vibe #smile #goodvibes #kerala"},
+travel:{en:["Wander often, wonder always.","Collect moments, not things.","Roads were made for journeys.","Lost in the right direction.","Travel far, travel free."],ml:["Yathra aanu jeevitham.","Puthiya sthalam, puthiya vibe.","Road trip mood.","Kerala vibe vere level.","Sanchari mode on."],tags:"#travel #kerala #wanderlust #trip #nature"},
+gym:{en:["No excuses.","Discipline over motivation.","Stronger every day.","Grind in silence.","Your only limit is you."],ml:["Excuse illa, work mathram.","Daily grind.","Body alla, mind aanu strong.","Sweat aanu proof.","Nale alla, innu thudangam."],tags:"#gym #fitness #grind #workout #motivation"}
+};
+function generate(){
+let mood=document.getElementById('mood').value;
+let lang=document.getElementById('lang').value;
+let list=[...data[mood][lang]].sort(()=>0.5-Math.random()).slice(0,3);
+let html='';
+list.forEach(c=>{
+let full=c+'\n'+data[mood].tags;
+html+=`<div class="card"><p style="color:#fff">${c}</p><p>${data[mood].tags}</p><button class="copy" onclick="navigator.clipboard.writeText(\`${full}\`);this.innerText='Copied!'">Copy</button></div>`;
+});
+document.getElementById('result').innerHTML=html;
+}
+</script>
+</body>
+</html>
